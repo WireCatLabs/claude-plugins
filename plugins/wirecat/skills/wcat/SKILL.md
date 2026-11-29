@@ -5,11 +5,11 @@ description: >-
 metadata:
   openclaw:
     requires:
-      bins: [wcat]
+      bins: [wcat-wirecat]
     install:
       - kind: node
         package: "@wirecat/wirecat"
-        bins: [wcat]
+        bins: [wcat-wirecat]
 ---
 
 
@@ -20,12 +20,12 @@ wcat reads the local store tg and max write, plus the owner's notes and imported
 ## Answer a question
 
 1. `wcat search all '<a few key words>' --limit 10 --compact` searches messages, mail, notes, calendar events,
-   deals and business data (invoices, contracts, products) in one list, best first. Each line is one hit:
+   deals, business data (invoices, contracts, products) and meetings in one list, best first. Each line is one hit:
    reference, kind, time, title, sender, then the text. The right record is nearly always in the first five; ask
    for more only when `# more` says there is more and nothing fits.
 2. Not found? Search again in other words: a title, the sender's term, one or two key words, a synonym, the other
    language, or the question itself as a sentence (`'when will the price sync be done?'`): a question also finds a
-   short reply by the message it answers. After two or three tries, say what you searched for. `# missing` lines
+   short reply by the message it answers. After two or three tries, say what you searched. `# missing` lines
    are coverage, not absence.
 3. Read the dates: a later message can replace an earlier one, and a suggestion is not a decision.
 4. Cite each record by its reference exactly as printed (`msg:…`, `note:…`, `document:…`, `meeting:…`).
@@ -33,8 +33,8 @@ wcat reads the local store tg and max write, plus the owner's notes and imported
 
 A client, person or deal: a ref from `wcat search people <name>` or `wcat deals list`, then topic `search`.
 A project: `wcat projects context <key>`, then `wcat projects status <key> --compact`. One kind only:
-`wcat search mail`, `wcat search messages` or `wcat search notes`. Meetings are not in `search all`:
-`wcat search meetings '<words>' --source <provider>:<account>`. Events and calls, newest first:
+`wcat search mail`, `wcat search messages` or `wcat search notes`. Open a meeting hit with
+the `meetings passage` step it gives before citing it. Events and calls, newest first:
 `wcat events list --compact` (`event_type:call`: calls only).
 
 ## Keep a source the owner hands you
@@ -60,6 +60,6 @@ Pasted text, a call's notes, a file or a public page: `files sources add` (over 
 ## More, when the task needs it
 
 `wcat skill show <topic>` prints one: `search` (fields, `content:`, JSON, time windows), `projects` (status,
-evidence, chat links), `meetings`, `mail` (the `mail` CLI, new-mail review), `mail-triage`, `proposals` (writing
-facts, owner review, who is who), `money` (amounts, refunds, products, contracts, wallets), `mcp`, `vocabulary`
-(duplicate tags). `wcat commands` lists every command.
+evidence, chat links), `meetings`, `mail` (the `mail` CLI, new-mail review), `mail-triage`, `proposals` (facts,
+owner review, who is who, sorting matches), `money` (amounts, refunds, products, contracts, wallets), `mcp`,
+`vocabulary` (duplicate tags). `wcat commands` lists every command.

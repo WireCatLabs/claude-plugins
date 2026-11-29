@@ -43,6 +43,7 @@ wcat context telegram:<id or name> --json        # one person: messages, mail, e
 wcat projects context <key> --json               # one project: key documents first
 wcat projects status <key> --compact             # whose move, open asks, money; next names the chats to read
 wcat search all '<words>' --project <key> --json # everything, the project's key documents first
+wcat search all '<words>' --only meetings --json  # every meeting account; next opens each transcript hit
 wcat search messages 'content:invoice' --json    # inside files
 wcat search mail '<words>' --source email:<name> --json # add NOT mailbox:bulk when newsletters crowd it
 wcat commands search messages --json             # one command's contract, by its path

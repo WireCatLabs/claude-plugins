@@ -12,8 +12,7 @@ sender domains. Old Gmail years come from a Google Takeout file: `mail <profile>
 **Mail rules, Gmail cleanup and restore are commands of the `mail` CLI, not wcat.** Use
 `mail <profile> rules list|add|remove|apply|export|import …`, `mail <profile> messages delete --rules`,
 `mail <profile> messages restore --run <id>` and `mail doctor`; `mail session list` lists the profiles and their
-addresses. wcat's old `wcat mail add|check|inspect|rules|delete|restore|runs` commands only answer with that
-command. Rules stay the owner's decision: never add a skip or envelope rule unasked, and never run a cleanup's
+addresses. wcat has no mail group: its review of new mail is `wcat review mail`. Rules stay the owner's decision: never add a skip or envelope rule unasked, and never run a cleanup's
 `--yes` without the owner's yes.
 
 **`wcat: wcat sync no longer imports mail` on stderr means the config still has wcat's old `mail` settings.**
