@@ -1,12 +1,12 @@
 # wcat — Searching in depth: commands, accounts, fields, references and windows
 
-Find a command with `wcat commands` (all of them, by section), then read just that one with its path:
-`wcat commands search notes --json`. A path, not a keyword. `wcat <command> --help` works too.
+One command's options: `wcat <command> --help`, or its contract by path: `wcat commands search notes --json`.
 `wcat guide` lists scenarios, command sequences for common tasks (`wcat guide person-brief --json`).
 `wcat skill show` prints the installed binary's instructions; `wcat skill install` refreshes copies.
 Use `--json=ref,excerpt` for compact search hits. Dotted paths select nested objects and arrays;
-pagination, coverage, next steps, missing data and execution metadata remain. Start with a bounded
-`--limit` and expand when coverage requires it. Projection reduces output, not the work scanned.
+pagination, coverage, next steps, missing data and execution metadata remain. The default `--limit` of 10 is
+enough for a question; a higher one adds hits further down the same order. Projection reduces output, not the work
+scanned.
 
 **Honor account scope.** A read names accounts with `--source`: `telegram:1`, `email:work`, a provider, a kind or
 `group:<name>`. A write names the one account it acts as with `--account telegram:1`. Reuse the owner's selected
@@ -33,9 +33,9 @@ A list narrows by field:value terms after its arguments, not by flags: `wcat fac
 status:proposed`; its `--help` names the fields.
 Who a note links to: `wcat context <person>`.
 
-**Search again in other words before saying the answer is absent.** Try a document title, the sender's
-term, one or two key words, a synonym or the other language. A paraphrase can miss even with search by
-meaning. After two or three tries, say what you searched for.
+**Search again only when no hit is about the question,** and then in other words, not with a higher limit: a
+document title, the sender's term, one or two key words, a synonym or the other language. A paraphrase can miss
+even with search by meaning. When the second search finds nothing either, say what you searched for.
 
 ```sh
 wcat search people <name> --json                 # who: person:<id> for --contact, across every account
@@ -47,9 +47,10 @@ wcat search all '<words>' --only meetings --json  # every meeting account; next 
 wcat search messages 'content:invoice' --json    # inside files
 wcat search mail '<words>' --source email:<name> --json # add NOT mailbox:bulk when newsletters crowd it
 wcat commands search messages --json             # one command's contract, by its path
-wcat show chat:max/<account>/<chat> note:<id>    # what any reference is, and the command that opens it
+wcat show chat:max/<account>/<chat> note:<id>    # what any reference is, a note's text, the command that opens it
 wcat search messages '<words>' --compact         # one line per hit, each with its reference
 wcat projects evidence <project> --source all --compact # the evidence as rows, every reference kept
+wcat events list --compact                       # events and calls, newest first; event_type:call for calls only
 ```
 
 **Business data is a lane of `search all`** (`--only business`): invoices, payments, orders, contracts,
@@ -60,8 +61,8 @@ leads are their own lane. When the owner denies `business.list` to the MCP serve
 `meta.issues` says so; `--only business` is then refused.
 
 Cite each result by its reference (`msg:…`, `note:…`, `document:…`) so the owner can open it.
-`wcat show <ref>` tells what any reference is and the command that opens it; a bare number is refused with the
-reference it may mean. Read with `--compact`: one line per item, every reference kept, paging and next steps as `#`
+`wcat show <ref>` tells what any reference is and the command that opens it, and gives a note's or document's text
+(the first 2000 characters; its next step reads the rest); a bare number is refused with the reference it may mean. Read with `--compact`: one line per item, every reference kept, paging and next steps as `#`
 lines; `--json` when you need the fields. Never write message, mail or note text to a file.
 
 Use `--before-time <ISO timestamp with UTC offset>` (MCP `before_time`) to repeat an exact exclusive end time;
