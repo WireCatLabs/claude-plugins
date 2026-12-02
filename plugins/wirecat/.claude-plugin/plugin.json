@@ -1,7 +1,7 @@
 {
   "name": "wirecat",
   "displayName": "WireCat",
-  "version": "1.0.0",
+  "version": "3.10.6",
   "description": "Find what you know about a person or a project across your messages, mail and notes through the wcat command line tool.",
   "author": {
     "name": "WireCat",

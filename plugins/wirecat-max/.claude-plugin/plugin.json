@@ -1,7 +1,7 @@
 {
   "name": "wirecat-max",
   "displayName": "WireCat for MAX",
-  "version": "0.124.0",
+  "version": "0.129.1",
   "description": "Read, search and send messages in your own MAX Messenger account and from your MAX bots through the max command line tool.",
   "author": {
     "name": "WireCat",
