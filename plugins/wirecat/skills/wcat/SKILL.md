@@ -14,8 +14,8 @@ metadata:
 
 # wcat — the owner's context across messengers, mail and notes
 
-Start every question that names no single channel with `wcat search all`. wcat never sends: to send, sync or read
-a chat the owner named, use that channel's own tool (`tg`, `max`, `wa`, `mail`) with the profile the owner names.
+Start every question that names no single channel with `wcat search all`. wcat reads what it finds from its own
+store. It never sends: to send or sync, use that channel's tool (`tg`, `max`, `wa`, `mail`) and the owner's profile.
 
 ## Answer a question
 
@@ -24,7 +24,9 @@ a chat the owner named, use that channel's own tool (`tg`, `max`, `wa`, `mail`) 
    reference, kind, time, title, sender, then the text. The answer is nearly always in the first five. An indented
    `later:` line under a hit is a newer record that may change it: a rebooking, a cancellation.
 2. Answer from those lines. Read the dates: a later message can replace an earlier one, and a suggestion is not a
-   decision. A line cut short opens with `wcat show <ref>`.
+   decision. Read a record whole with `wcat show <ref>` (with its text), the messages around one with
+   `wcat messages show <msg:ref> --before-n 5 --after-n 5`, a chat with `wcat messages list <chat:ref>`. Never
+   read with another CLI: wcat works when it is gone or signed out.
 3. Search a second time only when no hit is about the question. Change the words, not the limit: a title, the
    sender's term, the other language, or one kind (`wcat search mail`, `wcat search messages`,
    `wcat search notes`). `# more` means more records hold your words, further down the same order. When the
@@ -46,8 +48,8 @@ then search again. A `<profile>` in it means the owner chooses one. Something mi
 - Reads name accounts with `--source`. Reuse the owner's choice; when wcat lists candidates, ask which one.
 - Never write message, mail or note text to a file: quote it with its reference.
 - A `wcat:` line on stderr about sync or mail settings is for the owner: tell them and quote it.
-- Before you write anything (a fact, a memory, a source, a template), read topic `proposals`: what you write waits
-  for the owner, and some commands are his alone.
+- Writing for the owner: read `wcat owner show` first. Writing into wcat: read topic `proposals`; it waits for
+  the owner, and some commands are his alone.
 
 ## More, when the task needs it
 
