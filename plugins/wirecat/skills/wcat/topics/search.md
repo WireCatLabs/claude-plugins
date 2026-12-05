@@ -31,13 +31,14 @@ A list narrows by field:value terms after its arguments, not by flags: `wcat fac
 status:proposed`; its `--help` names the fields.
 Who a note links to: `wcat context <person>`.
 
-**Search again only when no hit is about the question,** and then in other words, not with a higher limit: a
-document title, the sender's term, one or two key words, a synonym or the other language. A paraphrase can miss
-even with search by meaning. When the second search finds nothing either, say what you searched for.
+**Search again when no hit is about the question or the hits answer only part of it,** and then in other words,
+not with a higher limit: the missing part alone, a document title, the sender's term, one or two key words, a
+synonym or the other language. A paraphrase can miss even with search by meaning. When the second search finds
+nothing either, say what you searched for.
 
 ```sh
 wcat search people <name> --json                 # who: person:<id> for --contact, across every account
-wcat context telegram:<id or name> --json        # one person: messages, mail, events, notes, tasks
+wcat context person:<id> --limit 10 --json       # one person, every source: messages, mail, events, notes, tasks
 wcat projects context <key> --json               # one project: key documents first
 wcat projects status <key> --compact             # whose move, open asks, money; next names the chats to read
 wcat search all '<words>' --project <key> --json # everything, the project's key documents first
@@ -62,7 +63,8 @@ leads are their own lane. When the owner denies `business.list` to the MCP serve
 
 Cite each result by its reference (`msg:…`, `note:…`, `document:…`) so the owner can open it.
 `wcat show <ref>` tells what any reference is and the wcat command that opens it, and gives the text of a message,
-email, note, document or tracker item (the first 2000 characters; its next step reads the rest); a bare number is
+email, note, document or tracker item (up to 10000 characters, shared by the texts of one call; a longer text says `page 1 of N` and the
+`wcat show <ref> --page 2` that reads the next); a bare number is
 refused with the reference it may mean. Every read comes from wcat's store: never open a reference with tg, max, wa,
 mail, files or gcal. Only a reference shown `unavailable` (not stored) names its source CLI, to fetch it. Read with `--compact`: one line per item, every reference kept, paging and next steps as `#`
 lines; `--json` when you need the fields. Never write message, mail or note text to a file.

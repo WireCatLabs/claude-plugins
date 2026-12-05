@@ -1,7 +1,7 @@
 {
   "name": "wirecat-files",
   "displayName": "WireCat Files",
-  "version": "0.6.3",
+  "version": "0.6.9",
   "description": "Search your notes folders, Obsidian vaults and imported PDF and Word files through the files command line tool.",
   "author": {
     "name": "WireCat",
