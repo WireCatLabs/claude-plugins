@@ -1,0 +1,28 @@
+{
+  "name": "wirecat-wordpress",
+  "displayName": "WireCat for WordPress",
+  "version": "0.8.2",
+  "description": "Search your WordPress posts and pages and write drafts through the wordpress command line tool.",
+  "author": {
+    "name": "WireCat",
+    "url": "https://wirecat.dev"
+  },
+  "homepage": "https://wirecat.dev/en/docs/wordpress",
+  "repository": "https://github.com/WireCatLabs/claude-plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "wirecat",
+    "cli",
+    "skill"
+  ],
+  "documentationUrl": "https://wirecat.dev/en/docs/wordpress",
+  "supportUrl": "https://github.com/WireCatLabs/wordpress-cli/issues",
+  "privacyPolicyUrl": "https://wirecat.dev/en/privacy",
+  "termsOfServiceUrl": "https://wirecat.dev/en/terms",
+  "metadata": {
+    "source": {
+      "npm": "@wirecat/wordpress-cli",
+      "skill": "wordpress-cli"
+    }
+  }
+}

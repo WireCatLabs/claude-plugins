@@ -33,9 +33,12 @@ a local store on your computer and talks only to the services you connect it to,
 The plugin itself sends nothing. When Claude runs the tool, the tool talks only to:
 
 - **Zoom's servers**, with the account you sign in with: to download your cloud recordings and their transcripts.
+- **A WireCat page in your browser** (`wirecat.dev/zoom-callback`), only while you sign in: Zoom no longer sends the
+  sign-in back to your computer directly, so this page passes the one-time sign-in code on to `zm`. The code is useless
+  without the key `zm` keeps on your computer.
 - **An embedding service you choose**, only if you set one up for search (for example OpenAI). By default search runs on your computer, and `--offline` refuses remote calls.
 
-What the tool downloads stays in its local store on your computer, until you delete it. Neither the plugin nor the tool sends anything to WireCat. Only WireCat Desktop, a separate app, sends a bug report to WireCat, and only when you choose "Report this".
+What the tool downloads stays in its local store on your computer, until you delete it. Apart from the sign-in step above, neither the plugin nor the tool sends anything to WireCat. Only WireCat Desktop, a separate app, sends a bug report to WireCat, and only when you choose "Report this".
 
 ## Where the skill comes from
 

@@ -1,0 +1,28 @@
+{
+  "name": "wirecat-lnkd",
+  "displayName": "WireCat for LinkedIn",
+  "version": "0.1.0",
+  "description": "Read your own LinkedIn messages, connections and profile, and publish your posts, through the lnkd command line tool.",
+  "author": {
+    "name": "WireCat",
+    "url": "https://wirecat.dev"
+  },
+  "homepage": "https://wirecat.dev/en/docs/lnkd",
+  "repository": "https://github.com/WireCatLabs/claude-plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "wirecat",
+    "cli",
+    "skill"
+  ],
+  "documentationUrl": "https://wirecat.dev/en/docs/lnkd",
+  "supportUrl": "https://github.com/WireCatLabs/linkedin-cli/issues",
+  "privacyPolicyUrl": "https://wirecat.dev/en/privacy",
+  "termsOfServiceUrl": "https://wirecat.dev/en/terms",
+  "metadata": {
+    "source": {
+      "npm": "@wirecat/linkedin-cli",
+      "skill": "linkedin-cli"
+    }
+  }
+}

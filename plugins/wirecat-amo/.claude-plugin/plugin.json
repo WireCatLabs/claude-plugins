@@ -1,0 +1,28 @@
+{
+  "name": "wirecat-amo",
+  "displayName": "WireCat for amoCRM and Kommo",
+  "version": "0.8.5",
+  "description": "Read and change deals, contacts and companies in your amoCRM or Kommo account through the amo command line tool.",
+  "author": {
+    "name": "WireCat",
+    "url": "https://wirecat.dev"
+  },
+  "homepage": "https://wirecat.dev/en/docs/amo",
+  "repository": "https://github.com/WireCatLabs/claude-plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "wirecat",
+    "cli",
+    "skill"
+  ],
+  "documentationUrl": "https://wirecat.dev/en/docs/amo",
+  "supportUrl": "https://github.com/WireCatLabs/amo-cli/issues",
+  "privacyPolicyUrl": "https://wirecat.dev/en/privacy",
+  "termsOfServiceUrl": "https://wirecat.dev/en/terms",
+  "metadata": {
+    "source": {
+      "npm": "@wirecat/amo-cli",
+      "skill": "amo-cli"
+    }
+  }
+}

@@ -26,7 +26,7 @@ Or in a Claude Code session: `/plugin install wirecat-mail --marketplace WireCat
 ## What the skill makes Claude do
 
 When you ask about the things above, Claude runs `mail` commands on your computer, as you. `mail` keeps its data in
-a local store on your computer and talks only to the services you connect it to, with the accounts you sign in with. See [the mail documentation](https://github.com/WireCatLabs/mail-cli#readme) and the [privacy policy](https://wirecat.dev/en/privacy).
+a local store on your computer and talks only to the services you connect it to, with the accounts you sign in with. See [the mail documentation](https://wirecat.dev/en/docs/mail) and the [privacy policy](https://wirecat.dev/en/privacy).
 
 ## Where your data goes
 

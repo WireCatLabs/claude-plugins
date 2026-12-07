@@ -21,7 +21,32 @@ claude plugin install wirecat-tg@wirecat
 | `wirecat-gcal` | [Google Calendar](https://wirecat.dev/en/docs/gcal) | `gcal` |
 | `wirecat` | [WireCat](https://wirecat.dev/en/docs/wcat) | `wcat` |
 | `wirecat-files` | [Files](https://wirecat.dev/en/docs/files) | `files` |
-| `wirecat-mail` | [Mail](https://github.com/WireCatLabs/mail-cli#readme) | `mail` |
+| `wirecat-mail` | [Mail](https://wirecat.dev/en/docs/mail) | `mail` |
+| `wirecat-slack` | [Slack](https://wirecat.dev/en/docs/slk) | `slk` |
+| `wirecat-lnkd` | [LinkedIn](https://wirecat.dev/en/docs/lnkd) | `lnkd` |
+| `wirecat-ydisk` | [Yandex Disk](https://wirecat.dev/en/docs/ydisk) | `ydisk` |
+| `wirecat-notion` | [Notion](https://wirecat.dev/en/docs/notion) | `notion` |
+| `wirecat-linear` | [Linear](https://wirecat.dev/en/docs/linear) | `linear` |
+| `wirecat-gthb` | [GitHub](https://wirecat.dev/en/docs/gthb) | `gthb` |
+| `wirecat-wordpress` | [WordPress](https://wirecat.dev/en/docs/wordpress) | `wordpress` |
+| `wirecat-b24` | [Bitrix24](https://wirecat.dev/en/docs/b24) | `b24` |
+| `wirecat-amo` | [amoCRM and Kommo](https://wirecat.dev/en/docs/amo) | `amo` |
+| `wirecat-attio` | [Attio](https://wirecat.dev/en/docs/attio) | `attio` |
+| `wirecat-hubspot` | [HubSpot](https://wirecat.dev/en/docs/hubspot) | `hubspot` |
+| `wirecat-asterisk` | [Asterisk PBX](https://wirecat.dev/en/docs/pbx) | `pbx` |
+| `wirecat-beeline` | [Beeline Cloud PBX](https://wirecat.dev/en/docs/beeline) | `beeline` |
+
+## Other agents
+
+The same skills reach other agents without this marketplace:
+
+- **From the tool itself**, matching the installed version: `tg skill install` writes the skill for Claude Code
+  (`~/.claude/skills`) and for Codex, Gemini CLI and OpenClaw (`~/.agents/skills`). `tg skill install --for hermes`
+  adds it to [Hermes Agent](https://hermesagent.com/docs/user-guide/features/skills). Every tool above has the same
+  `skill install` command.
+- **From [ClawHub](https://clawhub.ai/wirecat)**, where each skill has the plugin's name (`wirecat` is `wirecat-memo`
+  there): `openclaw skills install @wirecat/wirecat-tg`, or in Hermes
+  `hermes skills install clawhub/@wirecat/wirecat-tg`.
 
 ## Where the skills come from
 

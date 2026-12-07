@@ -1,0 +1,28 @@
+{
+  "name": "wirecat-ydisk",
+  "displayName": "WireCat for Yandex Disk",
+  "version": "0.12.5",
+  "description": "Search the Yandex Disk folders you choose and work with their files through the ydisk command line tool.",
+  "author": {
+    "name": "WireCat",
+    "url": "https://wirecat.dev"
+  },
+  "homepage": "https://wirecat.dev/en/docs/ydisk",
+  "repository": "https://github.com/WireCatLabs/claude-plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "wirecat",
+    "cli",
+    "skill"
+  ],
+  "documentationUrl": "https://wirecat.dev/en/docs/ydisk",
+  "supportUrl": "https://github.com/WireCatLabs/yandex-disk-cli/issues",
+  "privacyPolicyUrl": "https://wirecat.dev/en/privacy",
+  "termsOfServiceUrl": "https://wirecat.dev/en/terms",
+  "metadata": {
+    "source": {
+      "npm": "@wirecat/yandex-disk-cli",
+      "skill": "yandex-disk-cli"
+    }
+  }
+}
