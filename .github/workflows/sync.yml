@@ -8,6 +8,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  statuses: write
 
 concurrency:
   group: sync-skills
@@ -27,7 +28,7 @@ jobs:
           node-version: 24
       - run: npm install -g @anthropic-ai/claude-code@2.1.310
       - run: bin/sync-skills | tee "$RUNNER_TEMP/changes.txt"
-      # A pull request opened with the workflow token starts no other workflow, so validate here.
+      # On a pull request opened with the workflow token, Validate waits for a manual approval, so validate here.
       - run: bin/validate
       - name: Open or update the pull request
         env:
@@ -42,8 +43,7 @@ jobs:
             echo
             sed 's/^/- /' "$RUNNER_TEMP/changes.txt"
             echo
-            echo "\`bin/validate\` passed in the sync run. The Validate workflow does not start on a pull request"
-            echo "that GitHub Actions opened; push any commit to this branch to run it."
+            echo "\`bin/validate\` passed in the sync run, reported here as the \`validate (sync run)\` status."
           } > "$RUNNER_TEMP/body.md"
           git config user.name "github-actions[bot]"
           git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
@@ -51,6 +51,10 @@ jobs:
           git add -A
           git commit -q -m "chore(skills): sync from npm releases" -m "$(cat "$RUNNER_TEMP/changes.txt")"
           git push --force origin sync/skills
+          # Shows the bin/validate that passed above on the pull request, in place of the Validate run left waiting.
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$(git rev-parse HEAD)" -f state=success \
+            -f context="validate (sync run)" -f description="bin/validate passed in the sync job" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >/dev/null
           if gh pr view sync/skills --json state --jq .state | grep -qx OPEN; then
             gh pr edit sync/skills --body-file "$RUNNER_TEMP/body.md"
           elif ! gh pr create --head sync/skills --title "chore(skills): sync from npm releases" --body-file "$RUNNER_TEMP/body.md"; then

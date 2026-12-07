@@ -2,8 +2,12 @@
 
 Find what you know about a person or a project across your messages, mail and notes through the wcat command line tool.
 
-This plugin holds one skill, `wcat`: instructions that teach Claude how to use the `wcat` command. It holds no
-code, no MCP server and no hooks. It sends nothing anywhere by itself.
+This plugin holds the skills that ship with `wcat`: instructions that teach Claude how to use the `wcat` command. It
+holds no code, no MCP server and no hooks. It sends nothing anywhere by itself.
+
+- `wcat` answers questions about your messages, mail, calendar, meetings, documents and notes.
+- `morning-digest`, `mail-triage` and `task-triage` are for scheduled runs: a morning report, and proposals staged
+  from new mail and chats for you to review. They read and stage only; they never send, change mail or decide.
 
 ## What you need
 
@@ -25,7 +29,7 @@ Or in a Claude Code session: `/plugin install wirecat --marketplace WireCatLabs/
 
 Your notes folders and Obsidian vaults are read by the files tool, which has its own plugin, `wirecat-files`.
 
-## What the skill makes Claude do
+## What the skills make Claude do
 
 When you ask about the things above, Claude runs `wcat` commands on your computer, as you. `wcat` keeps its data in
 a local store on your computer and talks only to the services you connect it to, with the accounts you sign in with. See [the wcat documentation](https://wirecat.dev/en/docs/wcat) and the [privacy policy](https://wirecat.dev/en/privacy).
@@ -40,11 +44,11 @@ The plugin itself sends nothing. When Claude runs the tool, the tool talks only 
 
 What the tool downloads stays in its local store on your computer, until you delete it. Neither the plugin nor the tool sends anything to WireCat. Only WireCat Desktop, a separate app, sends a bug report to WireCat, and only when you choose "Report this".
 
-## Where the skill comes from
+## Where the skills come from
 
-The skill is a copy of `skills/wcat/SKILL.md` from the latest npm release of `@wirecat/wirecat`
+The skills are a copy of the `skills/` folder from the latest npm release of `@wirecat/wirecat`
 ([source](https://github.com/WireCatLabs/wirecat)). The plugin's `version` is that release. Report problems with the
-skill in [that repository's issues](https://github.com/WireCatLabs/wirecat/issues).
+skills in [that repository's issues](https://github.com/WireCatLabs/wirecat/issues).
 
 ## License
 
