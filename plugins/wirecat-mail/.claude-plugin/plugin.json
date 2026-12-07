@@ -1,7 +1,7 @@
 {
   "name": "wirecat-mail",
   "displayName": "WireCat for Mail",
-  "version": "0.43.1",
+  "version": "0.43.4",
   "description": "Sync your mailbox over IMAP into a local store, read-only, through the mail command line tool.",
   "author": {
     "name": "WireCat",
