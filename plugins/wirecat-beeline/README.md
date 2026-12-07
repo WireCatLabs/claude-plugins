@@ -35,8 +35,9 @@ policy](https://wirecat.dev/en/privacy).
 The plugin itself sends nothing. When Claude runs the tool, the tool talks only to:
 
 - **Beeline Cloud PBX's API**, with the token from your Cloud PBX account: to download call records and recordings.
-- **Hugging Face**, only to download the speech model the first time. It sends none of your data there. Recordings are
-  transcribed on your computer.
+- **A speech service you choose** (OpenAI or another OpenAI-compatible service), only if you set transcription to it.
+  By default recordings are transcribed on your computer, and no recording leaves it.
+- **Hugging Face**, only to download the speech model the first time. It sends none of your data there.
 
 What the tool downloads stays in its local store on your computer, until you delete it. Neither the plugin nor the tool
 sends anything to WireCat. Only WireCat Desktop, a separate app, sends a bug report to WireCat, and only when you choose
