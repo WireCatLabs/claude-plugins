@@ -1,9 +1,10 @@
 ---
 name: files-cli
 description: >-
-  Bring the owner's notes folders, Obsidian vaults, PDF and Word documents, spreadsheets, scans and recordings on this
-  computer into the shared WireCat store with files, and keep the owner's own notes. Use when a task asks to add, sync
-  or read a notes folder or a local document, to import files, or to write a note about a person or a project.
+  Bring the owner's notes folders, Obsidian vaults, PDF and Word documents, spreadsheets, scans and recordings into
+  the WireCat store with files, and keep the owner's own notes: add or sync a folder, import files,
+  write a note about a person or a project. To find or read what a note or document says, start with
+  `wcat search all`; `files search` is the fallback when wcat is not installed.
 metadata:
   openclaw:
     requires:
@@ -43,6 +44,8 @@ Add `--json` and read stdout; an error is JSON on stderr with a `code` and a `re
 - A write runs only as far as the permissions allow. `--dry-run` shows what a command would do first.
 - Over MCP a note's text is given as text, never read from a file, and a path or a link is never read for you.
 - Facts, memories, people, tasks and tags are `wcat`'s: `wcat facts add`, `wcat people`, `wcat tasks`, `wcat tags`.
+- `files import --transcribe` follows `wcat models speech`: on this computer by default, or the service the owner
+  chose. Never change that setting and never store a key: where the recordings go is the owner's choice.
 
 ## Common mistakes
 
