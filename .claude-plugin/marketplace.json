@@ -1,6 +1,6 @@
 {
   "name": "wirecat",
-  "description": "WireCat skills for Claude Code: your messengers, meetings, Drive and notes through local command line tools",
+  "description": "WireCat skills for Claude Code: your messengers, mail, meetings, calls, files, notes, CRMs and work tools through local command line tools",
   "owner": {
     "name": "WireCat",
     "url": "https://wirecat.dev"
@@ -41,6 +41,58 @@
     {
       "name": "wirecat-mail",
       "source": "./plugins/wirecat-mail"
+    },
+    {
+      "name": "wirecat-amo",
+      "source": "./plugins/wirecat-amo"
+    },
+    {
+      "name": "wirecat-asterisk",
+      "source": "./plugins/wirecat-asterisk"
+    },
+    {
+      "name": "wirecat-attio",
+      "source": "./plugins/wirecat-attio"
+    },
+    {
+      "name": "wirecat-beeline",
+      "source": "./plugins/wirecat-beeline"
+    },
+    {
+      "name": "wirecat-b24",
+      "source": "./plugins/wirecat-b24"
+    },
+    {
+      "name": "wirecat-gthb",
+      "source": "./plugins/wirecat-gthb"
+    },
+    {
+      "name": "wirecat-hubspot",
+      "source": "./plugins/wirecat-hubspot"
+    },
+    {
+      "name": "wirecat-linear",
+      "source": "./plugins/wirecat-linear"
+    },
+    {
+      "name": "wirecat-lnkd",
+      "source": "./plugins/wirecat-lnkd"
+    },
+    {
+      "name": "wirecat-notion",
+      "source": "./plugins/wirecat-notion"
+    },
+    {
+      "name": "wirecat-slack",
+      "source": "./plugins/wirecat-slack"
+    },
+    {
+      "name": "wirecat-wordpress",
+      "source": "./plugins/wirecat-wordpress"
+    },
+    {
+      "name": "wirecat-ydisk",
+      "source": "./plugins/wirecat-ydisk"
     }
   ]
 }

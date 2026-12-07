@@ -1,0 +1,28 @@
+{
+  "name": "wirecat-hubspot",
+  "displayName": "WireCat for HubSpot",
+  "version": "0.12.2",
+  "description": "Read and change deals, contacts and companies in your HubSpot CRM through the hubspot command line tool.",
+  "author": {
+    "name": "WireCat",
+    "url": "https://wirecat.dev"
+  },
+  "homepage": "https://wirecat.dev/en/docs/hubspot",
+  "repository": "https://github.com/WireCatLabs/claude-plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "wirecat",
+    "cli",
+    "skill"
+  ],
+  "documentationUrl": "https://wirecat.dev/en/docs/hubspot",
+  "supportUrl": "https://github.com/WireCatLabs/hubspot-cli/issues",
+  "privacyPolicyUrl": "https://wirecat.dev/en/privacy",
+  "termsOfServiceUrl": "https://wirecat.dev/en/terms",
+  "metadata": {
+    "source": {
+      "npm": "@wirecat/hubspot-cli",
+      "skill": "hubspot-cli"
+    }
+  }
+}

@@ -7,7 +7,7 @@
     "name": "WireCat",
     "url": "https://wirecat.dev"
   },
-  "homepage": "https://github.com/WireCatLabs/mail-cli#readme",
+  "homepage": "https://wirecat.dev/en/docs/mail",
   "repository": "https://github.com/WireCatLabs/claude-plugins",
   "license": "Apache-2.0",
   "keywords": [
@@ -15,7 +15,7 @@
     "cli",
     "skill"
   ],
-  "documentationUrl": "https://github.com/WireCatLabs/mail-cli#readme",
+  "documentationUrl": "https://wirecat.dev/en/docs/mail",
   "supportUrl": "https://github.com/WireCatLabs/mail-cli/issues",
   "privacyPolicyUrl": "https://wirecat.dev/en/privacy",
   "termsOfServiceUrl": "https://wirecat.dev/en/terms",

@@ -1,0 +1,28 @@
+{
+  "name": "wirecat-linear",
+  "displayName": "WireCat for Linear",
+  "version": "0.11.0",
+  "description": "Search and change your Linear issues and projects through the linear command line tool.",
+  "author": {
+    "name": "WireCat",
+    "url": "https://wirecat.dev"
+  },
+  "homepage": "https://wirecat.dev/en/docs/linear",
+  "repository": "https://github.com/WireCatLabs/claude-plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "wirecat",
+    "cli",
+    "skill"
+  ],
+  "documentationUrl": "https://wirecat.dev/en/docs/linear",
+  "supportUrl": "https://github.com/WireCatLabs/linear-cli/issues",
+  "privacyPolicyUrl": "https://wirecat.dev/en/privacy",
+  "termsOfServiceUrl": "https://wirecat.dev/en/terms",
+  "metadata": {
+    "source": {
+      "npm": "@wirecat/linear-cli",
+      "skill": "linear-cli"
+    }
+  }
+}

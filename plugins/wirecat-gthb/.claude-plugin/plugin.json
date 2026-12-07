@@ -1,0 +1,28 @@
+{
+  "name": "wirecat-gthb",
+  "displayName": "WireCat for GitHub",
+  "version": "0.2.6",
+  "description": "Search the issues, pull requests, reviews and releases of the GitHub repositories you choose through the gthb command line tool.",
+  "author": {
+    "name": "WireCat",
+    "url": "https://wirecat.dev"
+  },
+  "homepage": "https://wirecat.dev/en/docs/gthb",
+  "repository": "https://github.com/WireCatLabs/claude-plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "wirecat",
+    "cli",
+    "skill"
+  ],
+  "documentationUrl": "https://wirecat.dev/en/docs/gthb",
+  "supportUrl": "https://github.com/WireCatLabs/github-cli/issues",
+  "privacyPolicyUrl": "https://wirecat.dev/en/privacy",
+  "termsOfServiceUrl": "https://wirecat.dev/en/terms",
+  "metadata": {
+    "source": {
+      "npm": "@wirecat/github-cli",
+      "skill": "github-cli"
+    }
+  }
+}

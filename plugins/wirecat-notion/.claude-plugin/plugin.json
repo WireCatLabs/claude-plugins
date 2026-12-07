@@ -1,0 +1,28 @@
+{
+  "name": "wirecat-notion",
+  "displayName": "WireCat for Notion",
+  "version": "0.16.3",
+  "description": "Read and change the Notion pages and databases you share with it through the notion command line tool.",
+  "author": {
+    "name": "WireCat",
+    "url": "https://wirecat.dev"
+  },
+  "homepage": "https://wirecat.dev/en/docs/notion",
+  "repository": "https://github.com/WireCatLabs/claude-plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "wirecat",
+    "cli",
+    "skill"
+  ],
+  "documentationUrl": "https://wirecat.dev/en/docs/notion",
+  "supportUrl": "https://github.com/WireCatLabs/notion-cli/issues",
+  "privacyPolicyUrl": "https://wirecat.dev/en/privacy",
+  "termsOfServiceUrl": "https://wirecat.dev/en/terms",
+  "metadata": {
+    "source": {
+      "npm": "@wirecat/notion-cli",
+      "skill": "notion-cli"
+    }
+  }
+}
