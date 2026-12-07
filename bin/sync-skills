@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copies each plugin's skill from the latest npm release of its tool. Prints one line per plugin it changed.
+# Copies each plugin's skills from the latest npm release of its tool. Prints one line per plugin it changed.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -15,9 +15,10 @@ for manifest in "$root"/plugins/*/.claude-plugin/plugin.json; do
 
   mkdir "$work/$plugin"
   (cd "$work/$plugin" && npm pack "$package@$version" --silent >/dev/null && tar -xzf ./*.tgz)
-  from="$work/$plugin/package/skills/$skill"
-  to="$plugin_dir/skills/$skill"
-  if [[ ! -f "$from/SKILL.md" ]]; then
+  # The plugin mirrors every skill the package ships, so a skill the package drops leaves the plugin too.
+  from="$work/$plugin/package/skills"
+  to="$plugin_dir/skills"
+  if [[ ! -f "$from/$skill/SKILL.md" ]]; then
     echo "$package@$version has no skills/$skill/SKILL.md" >&2
     exit 1
   fi
@@ -27,9 +28,8 @@ for manifest in "$root"/plugins/*/.claude-plugin/plugin.json; do
     continue
   fi
   rm -rf "$to"
-  mkdir -p "$(dirname "$to")"
   cp -RL "$from" "$to"
   jq --arg version "$version" '.version = $version' "$manifest" >"$work/plugin.json"
   mv "$work/plugin.json" "$manifest"
-  echo "$plugin: skill $skill from $package@$version"
+  echo "$plugin: skills $(ls "$to" | paste -sd ' ') from $package@$version"
 done
