@@ -53,7 +53,7 @@ The same skills reach other agents without this marketplace:
 Each tool's repository owns its skills. `bin/sync-skills` copies the whole `skills/` folder from the latest npm
 release of the package named in the plugin's `plugin.json` (`metadata.source.npm`; `metadata.source.skill` names the
 skill the release must contain), and sets the plugin's `version` to that release when a skill changed. The
-[Sync skills](.github/workflows/sync.yml) workflow runs it daily and opens a pull request. Don't edit a `SKILL.md`
+[Sync skills](.github/workflows/sync.yml) workflow runs it daily, opens a pull request and merges it when `bin/validate` passes. Don't edit a `SKILL.md`
 here; change it in the tool's repository and release.
 
 `bin/validate` runs `claude plugin validate --strict` on the marketplace and, with `--profile directory`, on each
