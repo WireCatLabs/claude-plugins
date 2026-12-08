@@ -61,3 +61,5 @@ jobs:
             echo "::error::Branch sync/skills is pushed, but this repository does not let GitHub Actions open pull requests. Open it by hand: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...sync/skills"
             exit 1
           fi
+          # bin/validate passed above on this exact commit, so the owner chose to merge without a manual look.
+          gh pr merge sync/skills --squash --delete-branch --match-head-commit "$(git rev-parse HEAD)"
