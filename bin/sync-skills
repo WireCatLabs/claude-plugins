@@ -6,6 +6,18 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
+# Whether a SKILL.md's frontmatter sets metadata.internal, as skills.sh reads it (true, "true" or "1").
+internal() {
+  awk '
+    NR == 1 { if ($0 != "---") exit; next }
+    $0 == "---" { exit }
+    /^metadata:[ \t]*$/ { meta = 1; next }
+    /^[^ \t]/ { meta = 0 }
+    meta && /^[ \t]+internal:[ \t]*["\047]?(true|1)["\047]?[ \t]*$/ { found = 1; exit }
+    END { exit !found }
+  ' "$1"
+}
+
 for manifest in "$root"/plugins/*/.claude-plugin/plugin.json; do
   plugin_dir="$(dirname "$(dirname "$manifest")")"
   plugin="$(basename "$plugin_dir")"
@@ -15,9 +27,15 @@ for manifest in "$root"/plugins/*/.claude-plugin/plugin.json; do
 
   mkdir "$work/$plugin"
   (cd "$work/$plugin" && npm pack "$package@$version" --silent >/dev/null && tar -xzf ./*.tgz)
-  # The plugin mirrors every skill the package ships, so a skill the package drops leaves the plugin too.
+  # The plugin mirrors every skill the package ships but internal ones, so a skill the package drops leaves the plugin too.
   from="$work/$plugin/package/skills"
   to="$plugin_dir/skills"
+  # An internal skill is for the tool's own runs (wcat's scheduled mail-triage), wrong in an interactive session.
+  for skill_md in "$from"/*/SKILL.md; do
+    if internal "$skill_md"; then
+      rm -rf "$(dirname "$skill_md")"
+    fi
+  done
   if [[ ! -f "$from/$skill/SKILL.md" ]]; then
     echo "$package@$version has no skills/$skill/SKILL.md" >&2
     exit 1
