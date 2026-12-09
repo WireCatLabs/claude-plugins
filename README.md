@@ -52,7 +52,10 @@ The same skills reach other agents without this marketplace:
 
 Each tool's repository owns its skills. `bin/sync-skills` copies the whole `skills/` folder from the latest npm
 release of the package named in the plugin's `plugin.json` (`metadata.source.npm`; `metadata.source.skill` names the
-skill the release must contain), and sets the plugin's `version` to that release when a skill changed. The
+skill the release must contain), and sets the plugin's `version` to that release when a skill changed. It leaves
+out a skill whose frontmatter sets `metadata.internal: true`, the field [skills.sh](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md)
+reads too. Such a skill is meant for the tool's own runs, not for a chat: wcat's `mail-triage`, `morning-digest` and
+`task-triage` are written for the runs that `wcat schedule agent` starts, and `wcat skill show` prints them there. The
 [Sync skills](.github/workflows/sync.yml) workflow runs it daily, opens a pull request and merges it when `bin/validate` passes. Don't edit a `SKILL.md`
 here; change it in the tool's repository and release.
 
