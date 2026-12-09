@@ -1,7 +1,7 @@
 {
   "name": "wirecat-slack",
   "displayName": "WireCat for Slack",
-  "version": "0.8.5",
+  "version": "0.10.1",
   "description": "Read, search and send messages in your Slack workspace through the slk command line tool.",
   "author": {
     "name": "WireCat",

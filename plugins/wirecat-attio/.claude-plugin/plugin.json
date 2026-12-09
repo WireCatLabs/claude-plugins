@@ -1,7 +1,7 @@
 {
   "name": "wirecat-attio",
   "displayName": "WireCat for Attio",
-  "version": "0.11.4",
+  "version": "0.12.0",
   "description": "Read and change deals, people and companies in your Attio workspace through the attio command line tool.",
   "author": {
     "name": "WireCat",
