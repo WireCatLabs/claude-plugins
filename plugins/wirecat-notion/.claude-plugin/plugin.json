@@ -1,7 +1,7 @@
 {
   "name": "wirecat-notion",
   "displayName": "WireCat for Notion",
-  "version": "0.16.3",
+  "version": "0.18.2",
   "description": "Read and change the Notion pages and databases you share with it through the notion command line tool.",
   "author": {
     "name": "WireCat",
